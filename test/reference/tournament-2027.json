@@ -1,0 +1,534 @@
+{
+  "edition": {
+    "id": "2027",
+    "title": "The She Gone Cup",
+    "club": "She Gone Golf Club",
+    "subtitle": "Inaugural Championship",
+    "year": 2027,
+    "location": "Streamsong Resort, Bowling Green, Florida",
+    "address": "1000 Streamsong Drive, Bowling Green, FL 33834",
+    "startDate": "2027-01-15",
+    "endDate": "2027-01-18",
+    "timeZone": "America/New_York",
+    "status": "scheduled",
+    "championId": null,
+    "tagline": "Four golfers. Three rounds. One champion."
+  },
+  "players": [
+    {
+      "id": "marcus",
+      "name": "Marcus Clifford",
+      "displayName": "Marcus",
+      "handicapIndex": 6.1
+    },
+    {
+      "id": "sean",
+      "name": "Sean",
+      "displayName": "Sean",
+      "handicapIndex": 8.9
+    },
+    {
+      "id": "dray",
+      "name": "Draymond Washington",
+      "displayName": "Dray",
+      "handicapIndex": 15.8
+    },
+    {
+      "id": "julio",
+      "name": "Julio",
+      "displayName": "Julio",
+      "handicapIndex": 23.1
+    }
+  ],
+  "courses": [
+    {
+      "id": "red",
+      "name": "Streamsong Red",
+      "tee": "Black/Silver",
+      "gender": "M",
+      "par": 72,
+      "rating": 70.4,
+      "slope": 130,
+      "architect": "Bill Coore & Ben Crenshaw",
+      "scorecardUrl": "https://www.streamsongresort.com/content/uploads/2026/02/Red-2021-Scorecard.pdf",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "strokeIndex": 4
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "strokeIndex": 2
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "strokeIndex": 14
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "strokeIndex": 16
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "strokeIndex": 6
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "strokeIndex": 18
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "strokeIndex": 12
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "strokeIndex": 10
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "strokeIndex": 8
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "strokeIndex": 9
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "strokeIndex": 5
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "strokeIndex": 3
+        },
+        {
+          "number": 13,
+          "par": 5,
+          "strokeIndex": 15
+        },
+        {
+          "number": 14,
+          "par": 3,
+          "strokeIndex": 11
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "strokeIndex": 1
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "strokeIndex": 7
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "strokeIndex": 13
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "strokeIndex": 17
+        }
+      ]
+    },
+    {
+      "id": "bone-valley",
+      "name": "Bone Valley",
+      "tee": "Black/Silver",
+      "gender": "M",
+      "par": 72,
+      "rating": 70.6,
+      "slope": 125,
+      "architect": "David McLay Kidd",
+      "scorecardUrl": "https://www.streamsongresort.com/content/uploads/2026/10/Bone-Valley-Scorecard-2026.pdf",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "strokeIndex": 5
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "strokeIndex": 7
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "strokeIndex": 13
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "strokeIndex": 9
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "strokeIndex": 1
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "strokeIndex": 17
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "strokeIndex": 15
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "strokeIndex": 3
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "strokeIndex": 11
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "strokeIndex": 6
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "strokeIndex": 12
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "strokeIndex": 18
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "strokeIndex": 2
+        },
+        {
+          "number": 14,
+          "par": 5,
+          "strokeIndex": 14
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "strokeIndex": 16
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "strokeIndex": 10
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "strokeIndex": 4
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "strokeIndex": 8
+        }
+      ]
+    },
+    {
+      "id": "black",
+      "name": "Streamsong Black",
+      "tee": "Black/Silver",
+      "gender": "M",
+      "par": 73,
+      "rating": 71.1,
+      "slope": 127,
+      "architect": "Gil Hanse & Jim Wagner",
+      "scorecardUrl": "https://www.streamsongresort.com/content/uploads/2026/02/Black-2021-Scorecard.pdf",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "strokeIndex": 12
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "strokeIndex": 16
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "strokeIndex": 4
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "strokeIndex": 2
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "strokeIndex": 6
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "strokeIndex": 18
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "strokeIndex": 14
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "strokeIndex": 8
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "strokeIndex": 10
+        },
+        {
+          "number": 10,
+          "par": 5,
+          "strokeIndex": 11
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "strokeIndex": 3
+        },
+        {
+          "number": 12,
+          "par": 5,
+          "strokeIndex": 7
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "strokeIndex": 9
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "strokeIndex": 15
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "strokeIndex": 17
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "strokeIndex": 1
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "strokeIndex": 13
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "strokeIndex": 5
+        }
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "id": "r1",
+      "number": 1,
+      "courseId": "red",
+      "teeTime": "2027-01-16T10:10:00-05:00",
+      "teamA": [
+        "dray",
+        "julio"
+      ],
+      "teamB": [
+        "marcus",
+        "sean"
+      ],
+      "matchStrokes": {
+        "marcus": 0,
+        "sean": 3,
+        "dray": 11,
+        "julio": 20
+      },
+      "status": "scheduled"
+    },
+    {
+      "id": "r2",
+      "number": 2,
+      "courseId": "bone-valley",
+      "teeTime": "2027-01-17T09:48:00-05:00",
+      "teamA": [
+        "dray",
+        "sean"
+      ],
+      "teamB": [
+        "marcus",
+        "julio"
+      ],
+      "matchStrokes": {
+        "marcus": 0,
+        "sean": 3,
+        "dray": 11,
+        "julio": 19
+      },
+      "status": "scheduled"
+    },
+    {
+      "id": "r3",
+      "number": 3,
+      "courseId": "black",
+      "teeTime": "2027-01-18T07:53:00-05:00",
+      "teamA": [
+        "dray",
+        "marcus"
+      ],
+      "teamB": [
+        "sean",
+        "julio"
+      ],
+      "matchStrokes": {
+        "marcus": 0,
+        "sean": 3,
+        "dray": 11,
+        "julio": 19
+      },
+      "status": "scheduled"
+    }
+  ],
+  "rules": {
+    "format": "net_four_ball_match_play",
+    "handicapAllowance": 1.0,
+    "roundPoints": {
+      "win": 1,
+      "tie": 0.5,
+      "loss": 0
+    },
+    "holesPerRound": 18,
+    "completeAllHoles": true,
+    "dinner": "losing_team_pays",
+    "dinnerTie": "manual_team_putting_contest",
+    "championshipTiebreakers": [
+      "total_points_desc",
+      "full_18_hole_differential_desc",
+      "individual_match_net_total_asc",
+      "manual_individual_putting_contest"
+    ]
+  },
+  "itinerary": [
+    {
+      "date": "2027-01-15",
+      "activity": "Arrival",
+      "details": "Travel and check-in TBD"
+    },
+    {
+      "date": "2027-01-16",
+      "activity": "Round I: Red; dinner",
+      "dinnerVenue": null
+    },
+    {
+      "date": "2027-01-17",
+      "activity": "Round II: Bone Valley; dinner",
+      "dinnerVenue": null
+    },
+    {
+      "date": "2027-01-18",
+      "activity": "Final round: Black; champion crowned; dinner; departure TBD",
+      "dinnerVenue": null
+    }
+  ],
+  "sources": {
+    "ratings": "https://www.fsga.org/Club/Detail/72f4aea1-1123-4e60-8529-b58ede00260a",
+    "ratingChecked": "2026-12-26",
+    "confirmationRequired": true,
+    "notes": "FSGA ratings differ from some resort scorecards; reconfirm with GHIN and current hole cards before play."
+  },
+  "sideGames": {
+    "affectsChampionship": false,
+    "defaultOtherPrize": "bragging_rights_pending_confirmation",
+    "snake": {
+      "enabledEveryRound": true,
+      "resetEachRound": true,
+      "triggerPuttsAtLeast": 3,
+      "puttsFrom": "putting_surface",
+      "multipleSameHole": "last_to_finish",
+      "loser": "holder_after_hole_18",
+      "stake": "buys_first_round_of_drinks_for_group",
+      "ifNoThreePutts": "no_loser"
+    },
+    "rounds": [
+      {
+        "roundId": "r1",
+        "games": [
+          {
+            "id": "snake"
+          },
+          {
+            "id": "closest_to_pin",
+            "hole": 16
+          },
+          {
+            "id": "sandies",
+            "holes": "all"
+          }
+        ]
+      },
+      {
+        "roundId": "r2",
+        "games": [
+          {
+            "id": "snake"
+          },
+          {
+            "id": "net_skins",
+            "holes": "all",
+            "carryTies": true,
+            "unclaimedAtEnd": "void"
+          },
+          {
+            "id": "greenie",
+            "hole": 12,
+            "grossParOrBetterRequired": true
+          }
+        ]
+      },
+      {
+        "roundId": "r3",
+        "games": [
+          {
+            "id": "snake"
+          },
+          {
+            "id": "closest_to_pin",
+            "hole": 17
+          },
+          {
+            "id": "birdie_pool",
+            "grossBirdiesOnly": true,
+            "prizePool": null
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "she-gone-cup", "version": "1.0.0", "private": true, "type": "module",
+  "scripts": { "dev": "node dev/server.js", "stamp": "node dev/stamp.js", "test": "node dev/stamp.js --check && node --test --test-concurrency=1 test/*.test.js" },
+  "devDependencies": { "pg": "^8.16.3" }
+}

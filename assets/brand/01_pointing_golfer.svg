@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="350" viewBox="0 0 310 350"><title>She Gone Golf Club vector artwork</title><g fill="none" stroke="#102E25" stroke-linecap="round" stroke-linejoin="round">
+<!-- cap and head -->
+<path stroke-width="8" d="M104 65 Q113 48 131 54 Q146 59 147 75 L132 79 Q118 74 107 81 Z" fill="#102E25"/>
+<path stroke-width="6" d="M137 72 L160 75 M119 78 Q112 91 120 104 Q130 113 143 104 L150 91"/>
+<!-- tee in mouth --> <path stroke-width="4" d="M146 95 L170 94 M166 90 L166 99"/>
+<!-- torso shirt --> <path stroke-width="8" d="M117 111 Q103 113 91 129 L86 180 Q111 197 153 185 L151 131 Q143 117 132 112" fill="#F5F0E6"/>
+<!-- raised pointing arm up-right --> <path stroke-width="10" d="M147 128 L175 112 L223 62 L255 37"/>
+<path stroke-width="7" d="M152 143 L184 126 L230 74"/>
+<path stroke-width="6" d="M254 37 L274 28 M253 37 L266 40"/>
+<!-- other arm resting and golf club --> <path stroke-width="9" d="M96 133 L79 163 L82 197"/>
+<path stroke-width="5" d="M82 193 L72 296 M70 296 Q75 303 88 299"/>
+<!-- trousers --> <path stroke-width="8" d="M89 185 L154 189 L151 248 L140 305 L117 305 L116 237 L109 242 L104 305 L80 306 L79 239 Z" fill="#102E25"/>
+<path stroke-width="4" stroke="#F5F0E6" d="M116 205 L115 237 M140 203 L140 231"/>
+<!-- shoes --> <path stroke-width="7" d="M79 305 Q67 309 62 320 Q77 328 106 322 L105 306 M119 305 Q124 315 118 322 Q138 328 162 321 Q155 309 141 304" fill="#102E25"/>
+<!-- turf --> <path stroke-width="5" d="M47 327 Q112 333 181 327 M73 325 L62 313 M87 327 L88 315 M162 327 L174 317"/>
+</g></svg>
