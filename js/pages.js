@@ -56,7 +56,7 @@ export function scenarios({ now }) {
   let body;
   if (s.stage === 'done') {
     const top = s.st.rows.filter((r) => r.rank === 1).map((r) => r.player.id);
-    body = html`<p class="lead">${e.championId ? `${player(e, e.championId).name} is the ${e.year} champion.` : top.length > 1 ? `${names(e, top)} are level after every tiebreaker. An individual putting contest decides it.` : `${names(e, top)} finished first. The champion is named once the administrator confirms it.`}</p>`;
+    body = html`<p class="lead">${e.championId ? `${player(e, e.championId).name} is the ${e.year} champion.` : top.length > 1 ? `${names(e, top)} are level after every tiebreaker. An individual putting contest decides it.` : `${names(e, top)} finished first. The champion is named once it is confirmed on the Administrator page.`}</p>`;
   } else if (s.stage === 'played') {
     const top = s.st.rows.filter((r) => r.rank === 1).map((r) => r.player.id);
     body = html`<p class="lead">Every score is in. ${names(e, top)} ${top.length > 1 ? 'are level at the top' : 'finishes first'} once ${s.round.name} is finalized.</p>`;

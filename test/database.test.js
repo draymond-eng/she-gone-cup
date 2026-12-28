@@ -227,7 +227,19 @@ test('signing out ends the session; new passcodes sign everyone out', opts, asyn
   assert.equal((await call('export', {}, 'admin')).status, 401);
 });
 
+test('one shared passcode replaces the pair and opens everything', opts, async () => {
+  await assert.rejects(db.query("select sgc.set_passcode('short')"), /at least 6/);
+  await db.query("select sgc.set_passcode('sharedcode')");
+  assert.equal((await call('login', { who: 'Sean', code: 'golfers2' })).status, 401);
+  const { token, me } = await call('login', { who: 'Julio', code: 'sharedcode' });
+  assert.deepEqual(me, { who: 'Julio', role: 'admin' });
+  tok.shared = token;
+  assert.ok((await call('export', {}, 'shared')).editions.length);
+  assert.ok((await call('ledger', {}, 'shared')).entries);
+  await db.query('delete from sgc.login_fails');
+});
+
 test('wrong passcodes are throttled', opts, async () => {
   for (let i = 0; i < 10; i++) assert.equal((await call('login', { who: 'X', code: 'nope' })).status, 401);
-  assert.equal((await call('login', { who: 'X', code: 'golfers2' })).status, 429);
+  assert.equal((await call('login', { who: 'X', code: 'sharedcode' })).status, 429);
 });

@@ -181,7 +181,7 @@ const actions = {
   },
   finalize: async (el) => {
     const { edition } = store.state, round = edition.rounds.find((r) => r.id === el.dataset.round);
-    if (!confirm(`Finalize ${round.name}? It goes on the leaderboard, and only the administrator can reopen it.`)) return;
+    if (!confirm(`Finalize ${round.name}? It goes on the leaderboard, and reopening it is done on the Administrator page.`)) return;
     await sync(); // anything still on this phone goes first
     if (Object.keys(outbox()).length) throw new Error('Some scores are still waiting to be sent. Try again when you have signal.');
     await api('finalize', { edition_id: edition.id, round_id: round.id, final: true });

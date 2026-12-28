@@ -7,11 +7,12 @@ Plain HTML, CSS and JavaScript on **GitHub Pages**, with **Supabase** holding th
 ## Put it online
 
 1. **Supabase**: create a project. Open *SQL Editor*, paste all of `supabase/schema.sql`, and run it.
-   It also creates the `sgc-media` storage bucket and its access rules. Then run this with two passcodes you choose (golfers: 6+ characters, administrator: 8+):
+   It also creates the `sgc-media` storage bucket and its access rules. Then run this with a passcode you choose (6+ characters). All the golfers share it, and it opens everything:
    ```sql
-   select sgc.set_passcodes('golfers-code', 'administrator-code');
+   select sgc.set_passcode('your-code');
    ```
-   Do not commit the passcodes. Running this again changes them and signs everyone out.
+   Do not commit the passcode. Running this again changes it and signs everyone out.
+   To keep the Administrator page to yourself, use `select sgc.set_passcodes('golfers-code', 'administrator-code');` instead.
 2. Copy the project URL and publishable key from Supabase into `js/config.js`. Both are safe to be public.
    Never put the secret or service_role key in this repository.
 3. Run `npm run stamp`, commit and push.
@@ -22,7 +23,7 @@ Plain HTML, CSS and JavaScript on **GitHub Pages**, with **Supabase** holding th
 - Only gross scores and side-game inputs are stored. `js/scoring.js` and `js/sidegames.js` work out everything else.
 - Phones check for changes every 4 seconds. With no signal, entries wait on the phone and send themselves later.
   If two phones score the same hole, the entry made last wins and the other golfer is told.
-- A round counts on the leaderboard once it is finalized, which needs all 72 scores. Only the administrator can reopen it.
+- A round counts on the leaderboard once it is finalized, which needs all 72 scores. It can be reopened from the Administrator page.
 - The browser can only call the `sgc_*` database functions. Each checks the caller's session; tables are not reachable.
 - `js/stats.js` works out statistics, careers, records, the activity feed, scenarios and who owes whom. Only finalized rounds
   count toward careers and records. Nothing there is typed in or stored.

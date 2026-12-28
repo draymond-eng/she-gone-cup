@@ -3,8 +3,8 @@
 --
 -- Tables live in the private "sgc" schema, which the public API cannot reach. The website can
 -- only call the sgc_* functions at the bottom, and each one checks who is calling.
--- AFTER RUNNING THIS, set the two passcodes (choose your own):
---   select sgc.set_passcodes('golfers-code', 'administrator-code');
+-- AFTER RUNNING THIS, set the passcode everyone shares (choose your own):
+--   select sgc.set_passcode('your-code');
 
 create schema if not exists sgc;
 create schema if not exists extensions;
@@ -61,6 +61,18 @@ begin
   delete from sgc.sessions where true; -- everyone signs in again
   delete from sgc.login_fails where true;
   return 'Passcodes saved.';
+end $$;
+
+/* One code for everyone: whoever signs in with it can also use the Administrator page. */
+create or replace function sgc.set_passcode(code text) returns text
+language plpgsql set search_path = '' as $$
+begin
+  if code is null or length(btrim(code)) < 6 then raise exception 'Use at least 6 characters.'; end if;
+  delete from sgc.passcodes where true;
+  insert into sgc.passcodes values ('admin', extensions.crypt(btrim(code), extensions.gen_salt('bf', 8)));
+  delete from sgc.sessions where true; -- everyone signs in again
+  delete from sgc.login_fails where true;
+  return 'Passcode saved.';
 end $$;
 
 create or replace function sgc.err(status int, message text) returns jsonb

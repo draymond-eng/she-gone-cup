@@ -1,6 +1,6 @@
 // Keeps the whole website on the phone so it opens with no signal. Scores are handled by
 // js/store.js, not here: calls to the database always go to the network.
-const VERSION = '20f845265bdb';
+const VERSION = '9d92abc45c2e';
 const FILES = ["index.html","style.css","manifest.webmanifest","icon-192.png","icon-512.png","assets/She_Gone_Cup_2027.pdf","assets/brand/01_pointing_golfer.svg","assets/brand/02_she_gone_wordmark.svg","assets/brand/03_full_logo_lockup.svg","assets/brand/06_wordmark_cream_on_green.svg","fonts/jost-latin-wght-normal.woff2","fonts/playfair-display-latin-wght-italic.woff2","fonts/playfair-display-latin-wght-normal.woff2","js/app.js","js/config.js","js/html.js","js/pages.js","js/scoring.js","js/seed.js","js/sidegames.js","js/stats.js","js/store.js","js/validate.js","js/views.js"];
 const CACHE = `sgc-${VERSION}`;
 

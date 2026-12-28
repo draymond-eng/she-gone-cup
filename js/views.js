@@ -186,7 +186,7 @@ export function score({ edition: e, scores, side, me }, [rid, part]) {
       ${card ? html`<a class="btn ghost back" href="#/score/${round.id}/${firstOpen}">Hole by hole</a>` : ''}
       ${card ? fullCard(e, round, res) : holeEntry(e, round, res, hole, canScore, side[round.id])}
       ${!me ? html`<p class="center"><button class="btn" data-act="signin">Sign in to keep score</button></p>` : ''}
-      ${me && !canScore ? html`<p class="center muted">${`${round.name} is final. The administrator can reopen it to correct a score.`}</p>` : ''}
+      ${me && !canScore ? html`<p class="center muted">${`${round.name} is final. It can be reopened on the Administrator page to correct a score.`}</p>` : ''}
       ${res.official || res.complete ? resultPanel(e, round, res, me) : ''}
     </div></div>`;
 }
@@ -386,7 +386,7 @@ function holeGames(e, round, hole, canScore, side = {}) {
 
 // ── Administrator ───────────────────────────────────────────────────────────
 export function admin({ edition: live, scores: liveScores, private: hidden, me, arcs }, draft, log) {
-  if (me?.role !== 'admin') return html`<div class="wrap page"><h1>Tournament administrator</h1><p>Sign in with the administrator passcode to edit the tournament.</p><button class="btn" data-act="signin">Sign in</button></div>`;
+  if (me?.role !== 'admin') return html`<div class="wrap page"><h1>Tournament administrator</h1><p>Sign in to edit the tournament.</p><button class="btn" data-act="signin">Sign in</button></div>`;
   const e = draft?.edition ?? live, scores = draft?.scores ?? liveScores;
   const st = computeStandings(e, scores);
   const f = (path, label, value, attrs = '') => html`<label>${label}<input name="${path}" value="${value}" ${attrs}></label>`;
@@ -437,7 +437,7 @@ export function admin({ edition: live, scores: liveScores, private: hidden, me, 
         <label>Champion<select name="championId" ${st.complete || e.championId ? '' : html`disabled`}>${opts([['', 'Not confirmed'], ...people], e.championId)}</select></label></details>
       <div class="savebar"><button class="btn">Save changes</button><button type="button" class="link" data-act="discard">Discard changes</button><span id="save-msg" role="alert"></span></div>
     </form>
-    <h2>Website</h2><p>${hidden ? 'Private: only people with a passcode can see scores and results. The course and pairing details built into the website itself stay public.' : 'Anyone with the link can follow along. Only people with a passcode can enter scores.'}</p><button class="btn ghost" data-act="privacy">${hidden ? 'Let anyone with the link watch' : 'Make the tournament private'}</button>
+    <h2>Website</h2><p>${hidden ? 'Private: only people with the passcode can see scores and results. The course and pairing details built into the website itself stay public.' : 'Anyone with the link can follow along. Only people with the passcode can enter scores.'}</p><button class="btn ghost" data-act="privacy">${hidden ? 'Let anyone with the link watch' : 'Make the tournament private'}</button>
     <form data-form="new-edition" class="inline"><label>Start a new edition<input name="year" ${int} value="${e.year + 1}"></label><button class="btn ghost">Create</button></form><p class="muted small">Copies the players, courses and rules. Every earlier year stays in the archive.</p>
     <form data-form="switch-edition" class="inline"><label>Edition shown on the website<select name="id">${[...arcs].reverse().map(({ edition: x }) => html`<option value="${x.id}" ${x.id === live.id ? html`selected` : ''}>${x.year}</option>`)}</select></label><button class="btn ghost">Switch</button></form>
     <p><button class="btn ghost" data-act="backup">Download a backup of everything</button></p>
