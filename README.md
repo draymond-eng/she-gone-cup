@@ -16,7 +16,7 @@ Plain HTML, CSS and JavaScript on **GitHub Pages**, with **Supabase** holding th
 2. Copy the project URL and publishable key from Supabase into `js/config.js`. Both are safe to be public.
    Never put the secret or service_role key in this repository.
 3. Run `npm run stamp`, commit and push.
-4. **GitHub**: *Settings > Pages > Deploy from a branch*, `main`, `/ (root)`. A custom domain goes on the same page.
+4. **GitHub**: *Settings > Pages > Deploy from a branch*, `main`, `/ (root)`. The `CNAME` file sets the custom domain, shegonecup.com (DNS is at GoDaddy).
 
 ## How it works
 
