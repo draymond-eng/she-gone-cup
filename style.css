@@ -149,6 +149,7 @@ details { border-top: 1px solid var(--line); } .admin form > details:last-of-typ
   .two { grid-template-columns: 1fr 1fr; gap: 72px; padding-top: 64px; } .feature .btn { width: auto; }
   .savebar { bottom: 0; } .program a { grid-template-columns: 180px 1fr auto; }
 }
+@media (max-width: 350px) { .mark img { height: 32px; } }
 @media (max-width: 480px) { #top .wide { display: none; } }
 @media (max-width: 400px) { #top .wrap { gap: 11px; padding: 0 14px; } .stepper button { width: 56px; } .stepper .num { width: 60px; } }
 @media (prefers-reduced-motion: no-preference) { .stepper button { transition: background .12s; } }
