@@ -35,7 +35,7 @@ function render() {
   if (!store.state) {
     shown = null;
     $('#tabs').innerHTML = '';
-    $('#view').innerHTML = store.locked ? html`<div class="wrap page"><h1>The “She Gone” Cup</h1><p>This tournament is private.</p><button class="btn" data-act="signin">Sign in</button></div>`
+    $('#view').innerHTML = store.locked ? html`<div class="wrap page"><h1>“She Gone” Cup</h1><p>This tournament is private.</p><button class="btn" data-act="signin">Sign in</button></div>`
       : store.online ? $('#view').innerHTML : html`<p class="wrap loading">No connection. Open the site once with signal and it will work offline after that.</p>`;
     return;
   }

@@ -1,4 +1,4 @@
-# The “She Gone” Cup
+# “She Gone” Cup
 
 Permanent tournament website, built for phones: handicap-adjusted live scoring, a shared leaderboard, statistics,
 side games, photos, a shared ledger and an archive of every year.

@@ -9,7 +9,7 @@ const game = (id, hole = null, prize = '') => ({ id, hole, prize });
 const SNAKE = game('snake', null, 'Buys the first round of drinks for the group');
 
 export const seedEdition = {
-  id: '2027', year: 2027, name: 'The “She Gone” Cup', club: 'She Gone Golf Club',
+  id: '2027', year: 2027, name: '“She Gone” Cup', club: 'She Gone Golf Club',
   ordinal: 'Inaugural Championship', tagline: 'Four golfers. Three rounds. One champion.',
   location: 'Streamsong Resort, Bowling Green, Florida', address: '1000 Streamsong Drive, Bowling Green, FL 33834',
   startDate: '2027-01-15', endDate: '2027-01-18', timeZone: 'America/New_York',
