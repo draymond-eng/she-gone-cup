@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { computeStandings } from '../js/scoring.js';
@@ -109,4 +110,11 @@ test('the ledger always balances to the cent', () => {
   const paid = x.transfers.map((t) => ({ payer: t.from, cents: t.cents, shares: [t.to], category: 'payment' }));
   assert.deepEqual(settle([{ payer: 'dray', cents: 40000, shares: ['marcus', 'sean'] }, { payer: 'sean', cents: 1000, shares: ['dray', 'julio', 'sean'] }, ...paid]).transfers, []);
   assert.deepEqual([money(41250), money(4000), money(-5)], ['$412.50', '$40', '−$0.05']);
+});
+
+test('every update and delete in the database file has a WHERE, which Supabase insists on', () => {
+  const sql = readFileSync(new URL('../supabase/schema.sql', import.meta.url), 'utf8').replace(/--.*$/gm, '');
+  const found = [...sql.matchAll(/\b(?:update sgc\.|delete from sgc\.)[^;$]*/g)].map((m) => m[0]);
+  assert.ok(found.length > 9);
+  for (const statement of found) assert.match(statement, /\bwhere\b/, statement);
 });

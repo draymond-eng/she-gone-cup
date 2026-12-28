@@ -58,8 +58,8 @@ begin
   insert into sgc.passcodes values ('scorer', extensions.crypt(scorer, extensions.gen_salt('bf', 8))),
                                    ('admin', extensions.crypt(admin, extensions.gen_salt('bf', 8)))
     on conflict (role) do update set hash = excluded.hash;
-  delete from sgc.sessions; -- everyone signs in again
-  delete from sgc.login_fails;
+  delete from sgc.sessions where true; -- everyone signs in again
+  delete from sgc.login_fails where true;
   return 'Passcodes saved.';
 end $$;
 
@@ -72,9 +72,9 @@ language sql stable set search_path = '' as $$
   where token_hash = sha256(convert_to(token, 'UTF8')) and created_at > now() - interval '400 days' $$;
 
 create or replace function sgc.bump() returns void
-language sql set search_path = '' as $$ update sgc.site set rev = rev + 1 $$;
+language sql set search_path = '' as $$ update sgc.site set rev = rev + 1 where id $$;
 create or replace function sgc.bump_extra() returns void
-language sql set search_path = '' as $$ update sgc.site set extra_rev = extra_rev + 1 $$;
+language sql set search_path = '' as $$ update sgc.site set extra_rev = extra_rev + 1 where id $$;
 
 create or replace function sgc.entries_of(eid text) returns jsonb
 language sql stable set search_path = '' as $$
@@ -423,7 +423,7 @@ declare no jsonb := sgc.guard(token, 'admin');
 begin
   if no is not null then return no; end if;
   if edition_id is not null and not exists (select 1 from sgc.editions e where e.id = edition_id) then return sgc.err(404, 'That tournament does not exist.'); end if;
-  update sgc.site s set current_edition = coalesce(edition_id, s.current_edition), private = coalesce(private, s.private);
+  update sgc.site s set current_edition = coalesce(edition_id, s.current_edition), private = coalesce(private, s.private) where s.id;
   perform sgc.bump();
   perform sgc.bump_extra();
   return jsonb_build_object('ok', true);
