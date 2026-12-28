@@ -38,9 +38,9 @@ export const seedEdition = {
   ],
   players: [
     { id: 'marcus', name: 'Marcus Clifford', short: 'Marcus', index: 6.1 },
-    { id: 'sean', name: 'Sean', short: 'Sean', index: 10.0 },
+    { id: 'sean', name: 'Sean McCarthy', short: 'Sean', index: 10.0 },
     { id: 'dray', name: 'Draymond Washington', short: 'Dray', index: 15.8 },
-    { id: 'julio', name: 'Julio', short: 'Julio', index: 23.1 },
+    { id: 'julio', name: 'Julio Arjona', short: 'Julio', index: 23.1 },
   ],
   rounds: [
     round('r1', 'Round I', '2027-01-16', '10:10', [['dray', 'julio'], ['marcus', 'sean']], {
