@@ -49,7 +49,8 @@ main:focus { outline: none; }
 .hero .kicker { color: var(--gold); font-size: 1.1rem; } .when { margin: 20px 0 14px; font-size: 1.15rem; } .tagline { font: italic 400 1.25rem var(--head); margin: 0; text-wrap: balance; }
 .dunes, .hero > .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .dunes { top: auto; height: 62%; overflow: visible; }
-@media (max-width: 799px) { .dunes > g { transform: translate(1010px, 118px) scale(.5); } .hero p { max-width: 62%; } }
+@media (min-width: 800px) and (max-width: 1260px) { .hero h1 { max-width: 74%; } }
+@media (max-width: 799px) { .dunes > g { transform: translate(1002px, 112px) scale(.54); } .hero p { max-width: 62%; } }
 .has-photo::after { content: ""; position: absolute; inset: 0; background: rgb(16 46 37 / .58); } .has-photo .wrap { z-index: 1; }
 .two { display: grid; gap: 40px; padding-top: 40px; }
 section.wrap { padding-top: 48px; } section.wrap:last-child { padding-bottom: 56px; }

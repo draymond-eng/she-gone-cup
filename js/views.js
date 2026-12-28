@@ -89,9 +89,11 @@ const golfer = html`<g fill="none" stroke="#F5F0E6" stroke-linecap="round" strok
   <path stroke-width="8" d="M117 111Q103 113 91 129L86 180Q111 197 153 185L151 131Q143 117 132 112" fill="#102E25"/><path stroke-width="10" d="M147 128L175 112L223 62L255 37"/><path stroke-width="7" d="M152 143L184 126L230 74"/><path stroke-width="6" d="M254 37L274 28M253 37L266 40"/>
   <path stroke-width="9" d="M96 133L79 163L82 197"/><path stroke-width="5" d="M82 193L72 296M70 296Q75 303 88 299"/><path stroke-width="8" d="M89 185L154 189L151 248L140 305L117 305L116 237L109 242L104 305L80 306L79 239Z" fill="#F5F0E6"/><path stroke-width="4" stroke="#102E25" d="M116 205L115 237M140 203L140 231"/>
   <path stroke-width="7" d="M79 305Q67 309 62 320Q77 328 106 322L105 306M119 305Q124 315 118 322Q138 328 162 321Q155 309 141 304" fill="#F5F0E6"/><path stroke-width="5" d="M47 327Q112 333 181 327M73 325L62 313M87 327L88 315M162 327L174 317"/></g>`;
+const dropSign = html`<g transform="rotate(-4 255 270)"><path d="M249 270h12v52l-6 7-6-7z" fill="#F5F0E6"/><rect x="190" y="214" width="130" height="60" rx="5" fill="#F5F0E6"/><rect x="195.500" y="219.500" width="119" height="49" rx="3" fill="none" stroke="#102E25" stroke-width="2.500"/>
+  <text x="256.500" y="257" text-anchor="middle" font-size="36" font-weight="700" letter-spacing="2" fill="#102E25">DROP</text></g><path d="M232 326q24 -4 50 1" fill="none" stroke="#F5F0E6" stroke-width="5" stroke-linecap="round"/>`;
 const dunes = html`<svg class="dunes" viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
   <path d="M0 250C180 190 330 160 520 215S880 300 1200 190V420H0Z" fill="#173d31"/><path d="M0 345C240 270 450 330 660 318S1010 235 1200 290V420H0Z" fill="#1f4c3d"/>
-  <g transform="translate(985 58) scale(.66)">${golfer}</g></svg>`;
+  <g transform="translate(965 58) scale(.66)">${golfer}${dropSign}</g></svg>`;
 
 const SNAKE = html`<svg class="snake" viewBox="0 0 24 24" role="img" aria-label="has the snake"><title>Has the snake</title><path d="M3 18c3 3 6 1 6-2s3-5 6-3 6 0 5-4-5-5-7-2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M13 7l-3-2m3 2l-3 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
 /** Who holds the snake in the round being played, if anyone. */
