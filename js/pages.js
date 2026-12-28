@@ -2,7 +2,7 @@
 import { html } from './html.js';
 import { computeRound, computeStandings, teamName } from './scoring.js';
 import { feet, GAMES, snake } from './sidegames.js';
-import { activity as feed, careers, CATEGORIES, money, records as allRecords, scenarios as work, settle, splitCents, tournamentStats } from './stats.js';
+import { activity as feed, careers, CATEGORIES, money, records as allRecords, scenarios as work, settle, splitCents, tournamentStats, winnings } from './stats.js';
 import { mediaUrl } from './store.js';
 import { boards, dateRange, fullCard, gameBoards, longDate, matchStatus, photo, player, plural, pts, signed, snakeNow } from './views.js';
 
@@ -125,7 +125,7 @@ export function ledger({ edition: cur, arcs, side, scores, me, ledger: book }, [
   if (!me) return page('Ledger', html`<p>Shared costs and wagers are only shown to the golfers.</p><button class="btn" data-act="signin">Sign in</button>`);
   if (!book) return page('Ledger', html`<p class="muted">Opening the ledger. It needs signal the first time.</p>`);
   const arc = arcs.find((x) => x.edition.id === a) ?? arcs.find((x) => x.edition.id === cur.id), e = arc.edition;
-  const mine = book.entries.filter((x) => x.edition_id === e.id), costs = mine.filter((x) => x.category !== 'payment');
+  const mine = [...winnings(arc).reverse(), ...book.entries.filter((x) => x.edition_id === e.id)], costs = mine.filter((x) => x.category !== 'payment');
   const { balance, transfers } = settle(mine);
   const share = (id) => costs.reduce((t, x) => { const i = x.shares.indexOf(id); return i < 0 ? t : t + splitCents(x.cents, x.shares.length)[i]; }, 0);
   const paid = (id) => costs.filter((x) => x.payer === id).reduce((t, x) => t + x.cents, 0);
@@ -148,10 +148,10 @@ export function ledger({ edition: cur, arcs, side, scores, me, ledger: book }, [
       <div class="grid"><label>Round<select name="round"><option value="">Whole trip</option>${e.rounds.map((r) => html`<option value="${r.id}" ${pre?.r === r ? html`selected` : ''}>${r.course.name}</option>`)}</select></label>
       <label>Who paid?<select name="payer">${e.players.map((p) => html`<option value="${p.id}" ${p.id === self ? html`selected` : ''}>${p.short}</option>`)}</select></label></div>
       <p class="label">Split equally between</p><div class="checks">${e.players.map((p) => html`<label class="check"><input type="checkbox" name="shares" value="${p.id}" ${!pre || pre.ids.includes(p.id) ? html`checked` : ''}> ${p.short}</label>`)}</div>
-      <p class="muted small">For a side game payout, choose the winner under "Who paid?" and tick only the golfers who owe them.</p><button class="btn">Add to the ledger</button></form>` : ''}
+      <p class="muted small">Side games with a dollar stake add themselves once the round is final, so leave those out here.</p><button class="btn">Add to the ledger</button></form>` : ''}
     ${costs.length ? html`<h2>By golfer</h2><div class="scroll"><table class="board stats"><thead><tr><th scope="col" class="l">Player</th><th scope="col">Paid</th><th scope="col">Share</th><th scope="col">Balance</th></tr></thead><tbody>${e.players.map((p) => html`<tr><th scope="row" class="l">${p.short}</th><td>${money(paid(p.id))}</td><td>${money(share(p.id))}</td><td>${balance[p.id] > 0 ? '+' : ''}${money(balance[p.id] ?? 0)}</td></tr>`)}</tbody></table></div><p class="muted small">A plus balance is money owed to that golfer, after repayments.</p>` : ''}
-    ${mine.length ? html`<h2>Every entry</h2><ul class="matches">${mine.map((x) => html`<li><div><strong>${x.category === 'payment' ? `${names(e, [x.payer])} paid ${names(e, x.shares)} back` : x.note || CATEGORIES[x.category]}</strong><span>${x.category === 'payment' ? '' : `${x.note ? `${CATEGORIES[x.category]}. ` : ''}${x.round_id ? `${e.rounds.find((r) => r.id === x.round_id)?.course.short}. ` : ''}${names(e, [x.payer])} paid, for ${x.shares.length === e.players.length ? 'everyone' : names(e, x.shares)}. `}Added by ${x.by}.</span></div>
-      <div class="right"><strong>${money(x.cents)}</strong><button class="link" data-act="remove-ledger" data-id="${x.id}">Remove</button></div></li>`)}</ul>` : ''}`);
+    ${mine.length ? html`<h2>Every entry</h2><ul class="matches">${mine.map((x) => html`<li><div><strong>${x.category === 'payment' ? `${names(e, [x.payer])} paid ${names(e, x.shares)} back` : x.note || CATEGORIES[x.category]}</strong><span>${x.worked ? `${e.rounds.find((r) => r.id === x.round_id).course.short}. ${names(e, [x.payer])} wins it from ${x.shares.length === e.players.length ? 'the pool' : names(e, x.shares)}. Worked out from the scores.` : html`${x.category === 'payment' ? '' : `${x.note ? `${CATEGORIES[x.category]}. ` : ''}${x.round_id ? `${e.rounds.find((r) => r.id === x.round_id)?.course.short}. ` : ''}${names(e, [x.payer])} paid, for ${x.shares.length === e.players.length ? 'everyone' : names(e, x.shares)}. `}Added by ${x.by}.`}</span></div>
+      <div class="right"><strong>${money(x.cents)}</strong>${x.worked ? '' : html`<button class="link" data-act="remove-ledger" data-id="${x.id}">Remove</button>`}</div></li>`)}</ul>` : ''}`);
 }
 
 // ── Hall of Champions and yearly recaps ─────────────────────────────────────

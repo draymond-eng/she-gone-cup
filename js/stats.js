@@ -3,7 +3,7 @@
 //
 // An "archive" is { edition, scores, side, media }, one per year.
 import { computeRound, computeStandings, teamName } from './scoring.js';
-import { closest, feet, sandies, skins, snake } from './sidegames.js';
+import { birdies, closest, feet, GAMES, sandies, skins, snake } from './sidegames.js';
 
 const has = (round, id) => round.games.find((g) => g.id === id);
 const sum = (list, f) => list.reduce((a, x) => a + f(x), 0);
@@ -264,6 +264,31 @@ export function scenarios({ edition: e, scores }) {
 // back covers that amount for the person they owed.
 export const CATEGORIES = { lodging: 'Accommodations', golf: 'Golf', transport: 'Transportation', dinner: 'Dinner wager', side: 'Side game payout', drinks: 'First-round drinks', other: 'Other', payment: 'Repayment' };
 export const money = (cents) => `${cents < 0 ? '−' : ''}$${(Math.abs(cents) / 100).toLocaleString('en-US', { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
+
+/** What a side game is worth, in words. `stake` is in cents. */
+export const stakeText = (g) => (!g.stake ? '' : g.id === 'birdies' ? `${money(g.stake)} each into the pool` : `${money(g.stake)}${g.id === 'skins' ? ' a skin' : ''} from each of the others`);
+
+/** Side-game winnings of every finalized round, as ledger entries worked out from the scores. */
+export function winnings({ edition: e, scores, side }) {
+  return e.rounds.filter((r) => r.final).flatMap((r) => {
+    const res = computeRound(r, scores[r.id]), s = side[r.id], ids = r.teams.flat();
+    return r.games.filter((g) => g.stake).flatMap((g) => {
+      const entry = (payer, cents, shares, detail) => ({ worked: true, edition_id: e.id, round_id: r.id, category: 'side', note: `${GAMES[g.id].name}${detail ? `, ${detail}` : ''}`, cents, payer, shares });
+      if (g.id === 'skins') {
+        const { count } = skins(r, res);
+        return ids.filter((id) => count[id]).map((id) => entry(id, g.stake * count[id] * (ids.length - 1), ids.filter((x) => x !== id), `${count[id]} won`));
+      }
+      if (g.id === 'birdies') { // everyone puts in the stake, and each birdie takes an equal share of the pool
+        const { count } = birdies(r, res), shares = ids.flatMap((id) => Array(count[id]).fill(id)), cents = splitCents(g.stake * ids.length, shares.length);
+        return ids.filter((id) => count[id]).map((id) => entry(id, sum(cents.filter((_, i) => shares[i] === id), (c) => c), ids, `${count[id]} of ${shares.length}`));
+      }
+      const won = g.id === 'sandies' ? sandies(r, res, s).winners : closest(r, res, s, g.hole, g.id === 'greenie').winners;
+      const lost = ids.filter((id) => !won.includes(id));
+      if (!won.length || !lost.length) return [];
+      return won.map((id, i) => entry(id, splitCents(g.stake * lost.length, won.length)[i], lost, won.length > 1 ? 'shared' : ''));
+    });
+  });
+}
 
 /** Splits to the cent: any odd cents go to the first names listed. */
 export const splitCents = (cents, n) => Array.from({ length: n }, (_, i) => Math.floor(cents / n) + (i < cents % n ? 1 : 0));

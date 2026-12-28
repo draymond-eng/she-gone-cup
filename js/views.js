@@ -2,7 +2,7 @@ import { html } from './html.js';
 import { activeRound, computeRound, computeStandings, HOLES, teamName } from './scoring.js';
 import { birdies, closest, feet, GAMES, sandies, skins, snake } from './sidegames.js';
 import { latest, subnav } from './pages.js';
-import { money, scenarios } from './stats.js';
+import { money, scenarios, stakeText } from './stats.js';
 import { mediaUrl } from './store.js';
 
 // ── Formatting ──────────────────────────────────────────────────────────────
@@ -306,7 +306,7 @@ export function rules({ edition: e }) {
 
 // ── Side games ──────────────────────────────────────────────────────────────
 const names = (e, ids) => ids.map((id) => player(e, id).short).join(' and ');
-const prizeOf = (g) => g.prize || 'Bragging rights';
+const prizeOf = (g) => [stakeText(g), g.prize].filter(Boolean).join('. ') || 'Bragging rights';
 
 function gameResult(e, round, res, side, g) {
   const over = round.final;
@@ -422,7 +422,7 @@ export function admin({ edition: live, scores: liveScores, private: hidden, me, 
           ${file(`${P}.photo`, 'Course photo', r.photo, IMG)}
           <h3>Side games</h3>${Object.entries(GAMES).map(([id, G]) => {
             const g = r.games.find((x) => x.id === id);
-            return html`<div class="grid game-edit"><label class="check"><input type="checkbox" data-game="${i}.${id}" ${g ? html`checked` : ''}> ${G.name}</label>${G.hole ? html`<label>Hole<input data-game-hole="${i}.${id}" ${int} value="${g?.hole ?? ''}"></label>` : ''}<label>Prize or stake<input data-game-prize="${i}.${id}" value="${g?.prize ?? ''}" placeholder="Bragging rights"></label></div>`;
+            return html`<div class="grid game-edit"><label class="check"><input type="checkbox" data-game="${i}.${id}" ${g ? html`checked` : ''}> ${G.name}</label>${G.hole ? html`<label>Hole<input data-game-hole="${i}.${id}" ${int} value="${g?.hole ?? ''}"></label>` : ''}${id === 'snake' ? '' : html`<label>${id === 'skins' ? '$ a skin' : id === 'birdies' ? '$ each into the pool' : '$ from each other golfer'}<input data-game-stake="${i}.${id}" inputmode="decimal" value="${g?.stake ? g.stake / 100 : ''}" placeholder="None"></label>`}<label>${id === 'snake' ? 'Stake' : 'Other prize'}<input data-game-prize="${i}.${id}" value="${g?.prize ?? ''}" placeholder="Bragging rights"></label></div>`;
           })}<p><button type="button" class="link" data-act="remove-round" data-i="${i}">Remove this round</button></p></details>`;
       })}
       <p><button type="button" class="btn ghost" data-act="add-round">Add a round</button></p>

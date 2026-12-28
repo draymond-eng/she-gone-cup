@@ -8,7 +8,7 @@ import { validateEdition } from './validate.js';
 import * as views from './views.js';
 
 const $ = (s) => document.querySelector(s);
-const TABS = [['', 'Home'], ['itinerary', 'Schedule'], ['score', 'Score'], ['leaderboard', 'Leaders'], ['stats', 'Statistics', 'wide'], ['photos', 'Photos', 'wide'], ['champions', 'Champions', 'wide'], ['more', 'More']];
+const TABS = [['', 'Home'], ['rules', 'Rules', 'wide'], ['itinerary', 'Schedule'], ['score', 'Score'], ['leaderboard', 'Leaders'], ['stats', 'Statistics', 'wide'], ['photos', 'Photos', 'wide'], ['champions', 'Champions', 'wide'], ['more', 'More']];
 const VIEWS = { '': views.home, itinerary: views.itinerary, score: views.score, leaderboard: views.leaderboard, games: views.games, rules: views.rules,
   stats: pages.stats, activity: pages.activity, scenarios: pages.scenarios, players: pages.players, photos: pages.photos, ledger: pages.ledger, champions: pages.champions, records: pages.records, more: pages.more };
 const TITLES = { itinerary: 'Itinerary', score: 'Live scoring', leaderboard: 'Leaderboard', games: 'Side games', rules: 'Rules', stats: 'Statistics', activity: 'Activity', scenarios: 'What it takes', players: 'Players', photos: 'Photos', ledger: 'Ledger', champions: 'Hall of Champions', records: 'Records', more: 'More', admin: 'Administrator' };
@@ -50,7 +50,7 @@ function render() {
   const status = !connected ? '' : !store.online ? (waiting ? `Offline, ${waiting} saved` : 'Offline') : waiting ? `Sending ${waiting}` : 'Live';
   $('#top').innerHTML = html`<div class="wrap"><a class="mark" href="#/"><img src="${model.edition.logo ? mediaUrl(model.edition.logo) : 'assets/brand/06_wordmark_cream_on_green.svg'}" alt="${model.edition.club}"></a>
     ${status ? html`<span class="sync ${store.online && !waiting ? 'ok' : 'wait'}">${status}</span>` : ''}
-    <a href="#/rules" ${page === 'rules' ? html`aria-current="page"` : ''}>Rules</a>
+    <a class="phone" href="#/rules" ${page === 'rules' ? html`aria-current="page"` : ''}>Rules</a>
     ${me ? html`${me.role === 'admin' ? html`<a class="wide" href="#/admin">Admin</a>` : ''}<button class="link" data-act="signout">Sign out</button>` : connected ? html`<button class="link" data-act="signin">Sign in</button>` : ''}</div>`;
   $('#tabs').innerHTML = html`${TABS.map(([id, label, cls]) => html`<a href="#/${id}" class="${cls ?? ''}" ${id === page || (id === 'more' && !TABS.some(([t]) => t === page)) ? html`aria-current="page"` : ''}>${label}</a>`)}`;
   $('#notices').innerHTML = html`
@@ -121,7 +121,8 @@ function readForm() {
   edition.rounds.forEach((r, i) => {
     r.games = Object.keys(GAMES).filter((id) => form.querySelector(`[data-game="${i}.${id}"]`).checked).map((id) => {
       const hole = form.querySelector(`[data-game-hole="${i}.${id}"]`)?.value;
-      return { id, hole: hole ? Number(hole) : null, prize: form.querySelector(`[data-game-prize="${i}.${id}"]`).value.trim() };
+      const stake = form.querySelector(`[data-game-stake="${i}.${id}"]`)?.value.replace(/[$,\s]/g, '');
+      return { id, hole: hole ? Number(hole) : null, stake: stake ? Math.round(Number(stake) * 100) : null, prize: form.querySelector(`[data-game-prize="${i}.${id}"]`).value.trim() };
     });
   });
   edition.championId ||= null;
@@ -354,4 +355,11 @@ subscribe(render);
 render();
 start();
 enter();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { /* needs https */ });
+if ('serviceWorker' in navigator) {
+  // A new version has arrived: show it straight away, unless someone is part way through typing.
+  const updating = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (updating && !dirty && !draft && !document.querySelector('dialog[open]')) location.reload(); });
+  navigator.serviceWorker.register('sw.js').then((reg) => {
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => { /* no signal */ }); });
+  }).catch(() => { /* needs https */ });
+}

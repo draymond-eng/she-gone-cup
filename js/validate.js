@@ -66,7 +66,7 @@ export function validateEdition(e) {
       const total = c.pars.reduce((a, b) => a + b, 0);
       need(total === c.par, `${at}: the hole pars add up to ${total}, but the course par is ${c.par}.`);
     }
-    need(Array.isArray(r.games) && r.games.every((g) => GAMES[g?.id] && isStr(g.prize, 120) && (GAMES[g.id].hole ? isInt(g.hole, 1, 18) : g.hole == null)), `${at}: choose a hole from 1 to 18 for each closest-to-the-pin or greenie game.`);
+    need(Array.isArray(r.games) && r.games.every((g) => GAMES[g?.id] && isStr(g.prize, 120) && (g.stake == null || isInt(g.stake, 1, 1000000)) && (GAMES[g.id].hole ? isInt(g.hole, 1, 18) : g.hole == null)), `${at}: choose a hole from 1 to 18 for each closest-to-the-pin or greenie game, and dollar stakes up to $10,000.`);
     need(isAsset(r.photo), `${at}: the photo reference is not valid.`);
     bad.push(...validateExtras(r).map((m) => `${at}: ${m}`));
   }

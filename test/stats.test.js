@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { computeStandings } from '../js/scoring.js';
 import { seedEdition } from '../js/seed.js';
-import { activity, careers, money, records, scenarios, settle, splitCents, tournamentStats } from '../js/stats.js';
+import { activity, careers, money, records, scenarios, settle, splitCents, tournamentStats, winnings } from '../js/stats.js';
 
 /** Everyone makes net par, then `win` lists who beats it by one on which holes: { dray: [1, 2] }. */
 function play(round, holes = 18, win = {}) {
@@ -117,4 +117,23 @@ test('every update and delete in the database file has a WHERE, which Supabase i
   const found = [...sql.matchAll(/\b(?:update sgc\.|delete from sgc\.)[^;$]*/g)].map((m) => m[0]);
   assert.ok(found.length > 9);
   for (const statement of found) assert.match(statement, /\bwhere\b/, statement);
+});
+
+test('side-game winnings work themselves out once a round is final', () => {
+  const e = structuredClone(seedEdition), ids = ['marcus', 'sean', 'dray', 'julio'], [r1, r2, r3] = e.rounds;
+  const par = (r, change = {}) => Object.fromEntries(ids.map((id) => [id, Object.fromEntries(r.course.pars.map((p, i) => [i + 1, p + (change[id]?.[i + 1] ?? 0)]))]));
+  for (const r of [r2]) for (const id of ids) r.strokes[id] = 0;
+  r3.games.find((g) => g.id === 'birdies').stake = 1000;
+  const scores = { r1: par(r1), r2: par(r2, { sean: { 3: -1 }, dray: { 4: -1 } }), r3: par(r3, { julio: { 1: -1, 2: -1 }, marcus: { 5: -1 } }) };
+  const side = { r1: { dist: { dray: { 16: 60 }, sean: { 16: 60 }, julio: { 16: 90 } } }, r3: { dist: { marcus: { 17: 30 } } } };
+  assert.deepEqual(winnings({ edition: e, scores, side }), []); // nothing is final yet
+  e.rounds.forEach((r) => { r.final = true; });
+  const all = winnings({ edition: e, scores, side }), got = (r, note) => all.filter((x) => x.round_id === r && x.note.startsWith(note)).map((x) => [x.payer, x.cents, x.shares.length]);
+  assert.deepEqual(got('r1', 'Closest').sort(), [['dray', 1000, 2], ['sean', 1000, 2]]); // a tie shares $10 from each of the other two
+  assert.deepEqual(got('r2', 'Net skins').sort(), [['dray', 600, 3], ['sean', 1800, 3]]); // holes 1 and 2 carried over to Sean's
+  assert.deepEqual(got('r3', 'Closest'), [['marcus', 3000, 3]]);
+  assert.deepEqual(got('r3', 'Birdie').sort(), [['julio', 2666, 4], ['marcus', 1334, 4]]); // two of three birdies in a $40 pool, odd cent to the first listed
+  const { balance } = settle(all);
+  assert.equal(Object.values(balance).reduce((a, b) => a + b, 0), 0);
+  assert.ok(Math.abs(balance.sean - (1000 + 1800 - 200 - 1000 - 1000)) <= 1); // the pool did not split evenly
 });
