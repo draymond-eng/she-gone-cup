@@ -9,7 +9,7 @@ export const GAMES = {
   snake: { name: 'Snake', hole: false, how: 'Three or more putts from the putting surface and the snake is yours. If two players do it on one hole, the last to finish takes it. Whoever holds it after 18 buys the first round of drinks. It resets every round. A conceded third putt counts as a three-putt. Putts from the fringe do not count.' },
   ctp: { name: 'Closest to the pin', hole: true, how: 'Tee shots finishing on the green only, measured before putting. Equal distances share the honors.' },
   sandies: { name: 'Sandies', hole: false, how: 'Gross par or better after playing at least one shot from a greenside bunker on that hole. Most sandies wins.' },
-  skins: { name: 'Net skins', hole: false, how: 'The only lowest net score on a hole wins a skin. Ties carry it forward. Skins unclaimed after 18 are void.' },
+  skins: { name: 'Net skins', hole: false, how: 'Each hole is worth one skin. The lowest net score wins it, but only if nobody ties. If the low score is tied, that skin carries over and the next hole is worth one more. For example, if holes 1 and 2 are tied, hole 3 is worth three skins. Any skins still carrying over after 18 go unclaimed.' },
   greenie: { name: 'Greenie', hole: true, how: 'Closest tee shot on the green that is then turned into gross par or better. Equal distances share the honors.' },
   birdies: { name: 'Birdie pool', hole: false, how: 'Every gross birdie earns one share. An eagle is not a birdie here.' },
 };
