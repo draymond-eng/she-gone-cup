@@ -1,5 +1,5 @@
 {
-  "name": "The She Gone Cup", "short_name": "She Gone Cup", "start_url": "./", "display": "standalone",
+  "name": "The “She Gone” Cup", "short_name": "“She Gone” Cup", "start_url": "./", "display": "standalone",
   "background_color": "#F5F0E6", "theme_color": "#102E25",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },

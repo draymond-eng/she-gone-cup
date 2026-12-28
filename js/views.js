@@ -128,7 +128,7 @@ export function home({ edition: e, scores, side, now }) {
     <section class="hero ${e.heroPhoto ? 'has-photo' : ''}">
       ${e.heroPhoto ? photo(e.heroPhoto, '') : dunes}
       <div class="wrap">
-        <p class="kicker">${e.ordinal}</p><h1>${e.name}</h1>
+        <p class="kicker">${e.ordinal}</p><h1>${e.name.replace(/“She Gone”/, "“She\u00a0Gone”")}</h1>
         <p class="when">${dateRange(e)}<br>${e.location}</p><p class="tagline">${e.tagline}</p>
       </div>
     </section>
@@ -298,7 +298,7 @@ export function rules({ edition: e }) {
     ${e.houseRules.trim() ? html`<h2>House rules</h2><dl class="how">${e.houseRules.split('\n').filter((l) => l.trim()).map((l) => {
       const i = l.indexOf(':');
       return html`<dt>${i < 0 ? '' : l.slice(0, i)}</dt><dd>${l.slice(i + 1).trim()}</dd>`;
-    })}</dl><p class="muted small">These are custom She Gone Cup rules, rather than strictly USGA-compliant competition rules.</p>` : ''}
+    })}</dl><p class="muted small">These are custom “She Gone” Cup rules, rather than strictly USGA-compliant competition rules.</p>` : ''}
     <h2>Side games</h2><p>Snake runs every day, with other games by round. None of them affect the Cup or dinner.</p><a class="more" href="#/games">Side games and rules</a></div>`;
 }
 

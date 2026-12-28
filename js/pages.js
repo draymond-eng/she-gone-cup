@@ -190,8 +190,8 @@ export function records({ arcs, me, ledger: book }) {
 // ── More ────────────────────────────────────────────────────────────────────
 export function more({ edition: e, me }) {
   const item = (href, t, d, out) => html`<li><a href="${href}" ${out ? html`target="_blank" rel="noopener"` : ''}><strong>${t}</strong><span>${d}</span></a></li>`;
-  return page('More', html`<h2>${e.year}</h2><ul class="menu">${item('#/stats', 'Statistics', 'MVP, putting, birdies and best rounds')}${item('#/activity', 'Activity', 'Everything that has happened')}${item('#/scenarios', 'What it takes', 'Who can still win the Cup, and how')}
-      ${item('#/games', 'Side games', 'Snake, skins and the daily challenges')}${item('#/photos', 'Photos', 'Photos and videos from the trip')}${item('#/ledger', 'Ledger', 'Shared costs, wagers and who owes whom')}${item('#/rules', 'Rules', 'Format, points and house rules')}
+  return page('More', html`<h2>${e.year}</h2><ul class="menu">${item('#/rules', 'Rules', 'Format, points and house rules')}${item('#/stats', 'Statistics', 'MVP, putting, birdies and best rounds')}${item('#/activity', 'Activity', 'Everything that has happened')}${item('#/scenarios', 'What it takes', 'Who can still win the Cup, and how')}
+      ${item('#/games', 'Side games', 'Snake, skins and the daily challenges')}${item('#/photos', 'Photos', 'Photos and videos from the trip')}${item('#/ledger', 'Ledger', 'Shared costs, wagers and who owes whom')}
       ${e.guide ? item(e.guide, 'Trip guide', 'The official booklet (PDF)', true) : ''}</ul>
     <h2>All time</h2><ul class="menu">${item('#/players', 'Players', 'Profiles and career statistics')}${item('#/champions', 'Hall of Champions', 'Every winner, with a recap of each year')}${item('#/records', 'Records', 'The best and worst of every tournament')}</ul>
     ${me?.role === 'admin' ? html`<ul class="menu">${item('#/admin', 'Administrator', 'Edit the tournament')}</ul>` : ''}`);

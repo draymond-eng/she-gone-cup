@@ -35,7 +35,7 @@ function render() {
   if (!store.state) {
     shown = null;
     $('#tabs').innerHTML = '';
-    $('#view').innerHTML = store.locked ? html`<div class="wrap page"><h1>The She Gone Cup</h1><p>This tournament is private.</p><button class="btn" data-act="signin">Sign in</button></div>`
+    $('#view').innerHTML = store.locked ? html`<div class="wrap page"><h1>The “She Gone” Cup</h1><p>This tournament is private.</p><button class="btn" data-act="signin">Sign in</button></div>`
       : store.online ? $('#view').innerHTML : html`<p class="wrap loading">No connection. Open the site once with signal and it will work offline after that.</p>`;
     return;
   }
@@ -50,7 +50,8 @@ function render() {
   const status = !connected ? '' : !store.online ? (waiting ? `Offline, ${waiting} saved` : 'Offline') : waiting ? `Sending ${waiting}` : 'Live';
   $('#top').innerHTML = html`<div class="wrap"><a class="mark" href="#/"><img src="${model.edition.logo ? mediaUrl(model.edition.logo) : 'assets/brand/06_wordmark_cream_on_green.svg'}" alt="${model.edition.club}"></a>
     ${status ? html`<span class="sync ${store.online && !waiting ? 'ok' : 'wait'}">${status}</span>` : ''}
-    ${me ? html`${me.role === 'admin' ? html`<a href="#/admin">Admin</a>` : ''}<button class="link" data-act="signout">Sign out</button>` : connected ? html`<button class="link" data-act="signin">Sign in</button>` : ''}</div>`;
+    <a href="#/rules" ${page === 'rules' ? html`aria-current="page"` : ''}>Rules</a>
+    ${me ? html`${me.role === 'admin' ? html`<a class="wide" href="#/admin">Admin</a>` : ''}<button class="link" data-act="signout">Sign out</button>` : connected ? html`<button class="link" data-act="signin">Sign in</button>` : ''}</div>`;
   $('#tabs').innerHTML = html`${TABS.map(([id, label, cls]) => html`<a href="#/${id}" class="${cls ?? ''}" ${id === page || (id === 'more' && !TABS.some(([t]) => t === page)) ? html`aria-current="page"` : ''}>${label}</a>`)}`;
   $('#notices').innerHTML = html`
     ${connected ? '' : html`<p>Live scoring is not connected yet.</p>`}
